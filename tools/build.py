@@ -185,10 +185,40 @@ CHEVRONS = (
 
 # ---------------------------------------------------------------- gabarit
 
+def full_title_of(t: str) -> str:
+    """Ajoute la marque et la ville sans répéter ce que le titre dit déjà, et sans dépasser ce que Google affiche."""
+    brand, city = "LPTIC-B" in t, "Bobo-Dioulasso" in t
+    if brand and city:
+        return t
+    if brand:
+        return t + " | Bobo-Dioulasso" if len(t) <= 48 else t
+    if city:
+        return t + " | LPTIC-B" if len(t) <= 56 else t
+    if len(t) <= 40:
+        return t + " | LPTIC-B Bobo-Dioulasso"
+    return t + " | LPTIC-B" if len(t) <= 56 else t
+
+
+def clip(text: str, limit: int = 158) -> str:
+    """Description courte : phrases entières si possible, sinon coupe au mot."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    out = ""
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        if len(out) + len(sent) + 1 > limit:
+            break
+        out = (out + " " + sent).strip()
+    if len(out) >= 70:
+        return out
+    return text[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 def page_html(page: str, title: str, desc: str, body: str, schema: list[dict] | None = None,
-              og_image: str = "assets/og.jpg", active: str = "") -> str:
+              og_image: str = "assets/og.jpg", active: str = "", robots: str = "") -> str:
     canonical = f'{SITE["url"]}/{page}'
-    full_title = title if title.startswith("LPTIC-B") else f"{title} | LPTIC-B Bobo-Dioulasso"
+    full_title = full_title_of(title)
+    desc = clip(desc)
     ld = ""
     if schema:
         ld = ('<script type="application/ld+json">'
@@ -208,7 +238,7 @@ def page_html(page: str, title: str, desc: str, body: str, schema: list[dict] | 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
-<meta name="description" content="{e(desc)}">
+<meta name="description" content="{e(desc)}">{f'<meta name="robots" content="{robots}">' if robots else ""}
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -479,7 +509,8 @@ def build_home() -> None:
 </section>
 {partners}
 {cta_band(page)}"""
-    schema = [{"@type": "WebSite", "name": SITE["site_name"], "url": SITE["url"] + "/", "inLanguage": "fr"}] + \
+    schema = [{"@type": "WebSite", "name": "LPTIC-B", "alternateName": [SITE["site_name"], ETAB["lptic-b"]["name"]],
+               "url": SITE["url"] + "/", "inLanguage": "fr"}] + \
              [org_schema(et) for et in ETABS]
     write(page, page_html(page, "LPTIC-B, LPK et CAFOT : lycées et formation technique à Bobo-Dioulasso",
                           SITE["description"], body, schema))
@@ -528,7 +559,7 @@ def build_etablissement(et: dict) -> None:
 </div></section>
 {forms}
 {cta_band(page)}"""
-    write(page, page_html(page, f"{et['short']} : {et['name']}", f"{et['name']} ({et['short']}), {et['role'].lower()} à Bobo-Dioulasso. {et['summary']}",
+    write(page, page_html(page, f"{et['short']} : {et['name']}", et.get("description") or f"{et['name']} ({et['short']}), {et['role'].lower()} à Bobo-Dioulasso. {et['summary']}",
                           body, [org_schema(et), breadcrumb(trail)], og_image=f"assets/og/{et['photo']}.jpg", active="etablissements/"))
 
 
@@ -542,11 +573,17 @@ def build_formations() -> None:
     schema = [breadcrumb(trail), {"@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f'{SITE["url"]}/formations/{it["slug"]}/', "name": it["title"]}
         for i, it in enumerate(ITEMS)]}]
-    write(page, page_html(page, "Formations : filières professionnelles, bacs technologiques et généraux",
+    write(page, page_html(page, "Formations à Bobo-Dioulasso : BEP, bac pro et baccalauréats",
                           "Électrotechnique, électronique, génie civil, maintenance industrielle, agroalimentaire, comptabilité, secrétariat, bacs G2, F2, F3, F4, séries A4 et D à Bobo-Dioulasso.",
                           body, schema, active=page))
     for it in ITEMS:
         build_formation(it)
+
+
+def formation_desc(it: dict, et: dict) -> str:
+    base = f"{it['title']} au {et['short']} à Bobo-Dioulasso : {it['intro']}"
+    tail = " Programme, diplômes, accès et débouchés."
+    return base + tail if len(base + tail) <= 158 else base
 
 
 def build_formation(it: dict) -> None:
@@ -579,7 +616,7 @@ def build_formation(it: dict) -> None:
     schema = [breadcrumb(trail), {"@type": "Course", "name": it["title"], "description": it["intro"], "inLanguage": "fr",
                                   "provider": {"@type": et["schema_type"], "name": et["name"], "url": f'{SITE["url"]}/etablissements/{et["slug"]}/'}}]
     write(page, page_html(page, f"{title}, {et['short']} Bobo-Dioulasso",
-                          f"{it['title']} au {et['short']} à Bobo-Dioulasso : {it['intro']} Programme, diplômes, conditions d'accès et débouchés.",
+                          formation_desc(it, et),
                           body, schema, og_image=f"assets/og/{it['photo']}.jpg" if it.get("photo") else "assets/og.jpg", active="formations/"))
 
 
@@ -686,7 +723,11 @@ def build_article(a: dict) -> None:
 {cta_band(ap)}"""
     schema = [breadcrumb(t2), {"@type": "NewsArticle", "headline": a["title"], "datePublished": a["date"], "inLanguage": "fr",
                                "image": [f'{SITE["url"]}/assets/og/{s}.jpg' for s in ([a["og"]] if a.get("og") else ph[:1])],
-                               "publisher": {"@type": "HighSchool", "name": ETAB["lptic-b"]["name"]}}]
+                               "dateModified": a.get("modifie", a["date"]), "description": a["summary"],
+                               "mainEntityOfPage": f'{SITE["url"]}/{ap}',
+                               "author": {"@type": "HighSchool", "name": ETAB["lptic-b"]["name"], "url": SITE["url"] + "/"},
+                               "publisher": {"@type": "HighSchool", "name": ETAB["lptic-b"]["name"], "url": SITE["url"] + "/",
+                                             "logo": {"@type": "ImageObject", "url": f'{SITE["url"]}/assets/icon-512.png'}}}]
     og = f"assets/og/{a['og']}.jpg" if a.get("og") else (f"assets/og/{ph[0]}.jpg" if ph else "assets/og.jpg")
     write(ap, page_html(ap, a["title"], a["summary"], abody, schema, og_image=og, active="actualites/"))
 
@@ -751,21 +792,27 @@ def build_mentions() -> None:
 <h2 class="h-small">Photos et droit à l'image</h2><p>Les photos appartiennent aux établissements. Elles sont publiées avec l'autorisation des personnes photographiées ou de leurs parents. Pour demander le retrait d'une photo, écrivez à l'adresse ci-dessus.</p>
 <h2 class="h-small">Crédits</h2><p>Police de caractères Barlow Condensed, licence SIL Open Font License. Conception et réalisation du site : <a href="{SITE['credit']['url']}">{e(SITE['credit']['name'])}</a>.</p>
 </div></section>"""
-    write(page, page_html(page, "Mentions légales", "Mentions légales du site lpticb.com.", body, [breadcrumb(trail)]))
+    write(page, page_html(page, "Mentions légales", "Mentions légales du site des établissements LPTIC-B, LPK et CAFOT de Bobo-Dioulasso : éditeur, hébergement, données personnelles et droits.", body, [breadcrumb(trail)]))
 
 
 def build_404() -> None:
     body = f"""<div class="wrap page-head"><h1>Cette page n'existe pas</h1>
 <p class="lead">L'adresse a peut-être changé. Repartez de l'accueil ou consultez les formations.</p>
 <p class="actions"><a class="btn btn-sun" href="/">Revenir à l'accueil</a><a class="btn btn-line" href="/formations/">Voir les formations</a></p></div>"""
-    html_ = page_html("404.html", "Page introuvable", "Cette page n'existe pas.", body).replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
+    html_ = page_html("404.html", "Page introuvable", "Cette page n'existe pas.", body, robots="noindex").replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
     SITEMAP.remove("404.html")
     (OUT / "404.html").write_text(html_, encoding="utf-8")
 
 
 def build_meta_files() -> None:
-    today = date.today().isoformat()
-    urls = "".join(f"<url><loc>{SITE['url']}/{p}</loc><lastmod>{today}</lastmod></url>" for p in SITEMAP)
+    # lastmod uniquement quand la date est réelle : une date qui change chaque jour (reconstruction quotidienne)
+    # apprendrait à Google à l'ignorer.
+    newest = max((a.get("modifie", a["date"]) for a in ARTICLES), default=None)
+    mod = {f"actualites/{a['slug']}/": a.get("modifie", a["date"]) for a in ARTICLES}
+    for p in ["", "actualites/"] + [v[1] for v in CATS.values()]:
+        if newest:
+            mod[p] = newest
+    urls = "".join(f"<url><loc>{SITE['url']}/{p}</loc>{f'<lastmod>{mod[p]}</lastmod>' if p in mod else ''}</url>" for p in SITEMAP)
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n", encoding="utf-8")

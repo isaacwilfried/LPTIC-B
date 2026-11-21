@@ -30,7 +30,8 @@
         "file": "spot-dioula.mp3",
         "label": "Spot radio en dioula"
       }
-    ]
+    ],
+    "description": "Lycée technique privé à Bobo-Dioulasso : BEP, bac pro et bacs technologiques G2, F2 et F3 en électrotechnique, électronique, génie civil, maintenance et gestion."
   },
   {
     "slug": "lpk",
@@ -51,7 +52,8 @@
       "+226 20 97 25 35",
       "+226 76 61 17 46",
       "+226 70 01 02 42"
-    ]
+    ],
+    "description": "Lycée Privé Kenntnis (LPK), enseignement général à Bobo-Dioulasso : collège de la 6e à la 3e, puis de la seconde à la terminale, séries A4 et D."
   },
   {
     "slug": "cafot",
@@ -74,6 +76,7 @@
       "+226 70 72 05 06"
     ],
     "autre_site": true,
-    "adresse_note": "Le CAFOT est sur un autre site que les deux lycées, à Bobo-Dioulasso. Son adresse sera publiée prochainement : appelez le centre pour vous y rendre."
+    "adresse_note": "Le CAFOT est sur un autre site que les deux lycées, à Bobo-Dioulasso. Son adresse sera publiée prochainement : appelez le centre pour vous y rendre.",
+    "description": "CAFOT, centre d'apprentissage et de formation technique à Bobo-Dioulasso : formations par l'apprentissage, dont la mécanique automobile."
   }
 ]
