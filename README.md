@@ -8,7 +8,7 @@ Site statique, construit par un script Python sans dépendance et publié sur Gi
 
 | Dossier | Contenu |
 | --- | --- |
-| `content/` | Tout le contenu : `site.json` (contacts), `etablissements.json`, `formations.json`, `galerie.json`, `partenaires.json`, `actualites/*.md` |
+| `content/` | Tout le contenu : `site.json` (contacts), `etablissements.json`, `formations.json`, `galerie.json`, `visite.json` (page « Visite du lycée en images », par rangées de photos), `partenaires.json`, `actualites/*.md` |
 | `assets/` | Feuille de style, police (Barlow Condensed, licence OFL), logos, photos WebP, spots radio, icônes |
 | `tools/build.py` | Générateur : `python tools/build.py` produit le site dans `_site/` |
 | `tools/images.py` | Prépare les photos (recadrage, WebP 480/960/1600). Nécessite Pillow |

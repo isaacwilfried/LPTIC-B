@@ -24,6 +24,16 @@ QUALITY = 72
 # Les photos DSC_* portent une date incrustée en bas à droite : on retire 11 % en bas.
 STAMP = (0, 0, 1, 0.89)
 PHOTOS = {
+    # Le site (photos de décembre 2026, envoyées par WhatsApp : 1080 px au plus)
+    "site-vue-ensemble": ("Lieu - vue d'ensemble de la cour.jpeg", (0, 0, 0.965, 1)),  # bord droit : deux personnes
+    "site-batiment-u": ("Lieu - batiment en U.jpeg", None),
+    "site-cour-interieure": ("Lieu - cour interieure.jpeg", None),
+    "site-mat-drapeau": ("Lieu - mat et drapeau.jpeg", None),
+    "site-coursive": ("Lieu - coursive.jpeg", None),
+    "site-batiment-u-exterieur": ("Lieu - batiment en U exterieur.jpeg", (0, 0, 1, 0.84)),
+    "site-plain-pied": ("Lieu - batiment de plain-pied.jpeg", None),
+    "site-vue-etage": ("Lieu - vue depuis l'etage.jpeg", (0.17, 0, 1, 1)),
+    "site-second-batiment": ("Lieu - second batiment.jpeg", None),
     # Affiches officielles : jamais recadrées (texte jusqu'aux bords)
     "affiche-lptic-b-2026": ("Affiche inscriptions LPTIC-B 2026-2027.jpg", None),
     "affiche-lpk-2026": ("Affiche inscriptions LPK 2026-2027.jpg", None),
@@ -84,7 +94,10 @@ def process(src_dir: Path) -> dict:
         widths = []
         for target in WIDTHS:
             if target > im.width and widths:
-                break
+                # Image plus petite que la taille visée : on garde sa pleine largeur si elle apporte vraiment
+                # plus de détail que la taille précédente (photos WhatsApp de 810 ou 1080 px).
+                if im.width - widths[-1] < 160:
+                    break
             w = min(target, im.width)
             out = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
             out.save(OUT / f"{slug}-{w}.webp", "WEBP", quality=QUALITY, method=6)

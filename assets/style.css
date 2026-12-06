@@ -260,3 +260,15 @@ a.tag:hover { text-decoration: underline; }
 .note { font-size: .92rem; color: var(--muted, #4a5a75); }
 .prose h2 { margin-top: 1.4em; }
 .f-label { font-weight: 600; color: var(--sun); }
+
+/* Visite : rangées à hauteur égale, aucune photo recadrée */
+.tour-row { display: flex; gap: 14px; margin-bottom: 26px; align-items: flex-start; }
+.tour-row figure { margin: 0; min-width: 0; }
+.tour-row img { width: 100%; height: auto; aspect-ratio: auto; object-fit: fill; display: block; border-radius: 4px; }
+.tour-row figcaption { font-size: .9rem; margin-top: 8px; color: var(--muted, #4a5a75); max-width: 60ch; }
+@media (max-width: 759px) {
+  .tour-row { flex-direction: column; gap: 22px; }
+  .tour-row figure { flex: none !important; width: 100%; }
+}
+.pano { display: block; margin-top: 8px; }
+.pano img { width: 100%; height: auto; aspect-ratio: auto; object-fit: fill; display: block; border-radius: 4px; }

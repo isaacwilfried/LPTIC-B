@@ -1,15 +1,80 @@
 {
- "affiche-lptic-b-2026": {
+ "site-vue-ensemble": {
   "widths": [
    480,
    960
+  ],
+  "ratio": 2.592
+ },
+ "site-batiment-u": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.9708
+ },
+ "site-cour-interieure": {
+  "widths": [
+   480,
+   810
+  ],
+  "ratio": 0.75
+ },
+ "site-mat-drapeau": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.3333
+ },
+ "site-coursive": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.3333
+ },
+ "site-batiment-u-exterieur": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5882
+ },
+ "site-plain-pied": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.3333
+ },
+ "site-vue-etage": {
+  "widths": [
+   480,
+   896
+  ],
+  "ratio": 1.1062
+ },
+ "site-second-batiment": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.9426
+ },
+ "affiche-lptic-b-2026": {
+  "widths": [
+   480,
+   960,
+   1200
   ],
   "ratio": 0.75
  },
  "affiche-lpk-2026": {
   "widths": [
    480,
-   960
+   960,
+   1200
   ],
   "ratio": 0.75
  },
@@ -109,7 +174,8 @@
  "oscilloscopes": {
   "widths": [
    480,
-   960
+   960,
+   1280
   ],
   "ratio": 1.3333
  },
@@ -163,25 +229,29 @@
  },
  "salle-informatique": {
   "widths": [
-   480
+   480,
+   640
   ],
   "ratio": 1.3333
  },
  "salle-de-classe": {
   "widths": [
-   480
+   480,
+   640
   ],
   "ratio": 1.3333
  },
  "eleves-en-classe": {
   "widths": [
-   480
+   480,
+   640
   ],
   "ratio": 1.3333
  },
  "eleves-devant-les-classes": {
   "widths": [
-   480
+   480,
+   640
   ],
   "ratio": 1.3333
  },

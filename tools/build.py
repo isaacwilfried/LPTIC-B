@@ -31,6 +31,7 @@ ETAB = {e["slug"]: e for e in ETABS}
 FORM = json.loads((CONTENT / "formations.json").read_text(encoding="utf-8"))
 GROUPS = {g["id"]: g for g in FORM["groups"]}
 ITEMS = [it for it in FORM["items"] if not it.get("masque")]  # "masque": true retire une filière non ouverte
+VISITE = json.loads((CONTENT / "visite.json").read_text(encoding="utf-8"))
 GALERIE = json.loads((CONTENT / "galerie.json").read_text(encoding="utf-8"))
 PARTNERS = json.loads((CONTENT / "partenaires.json").read_text(encoding="utf-8"))
 PHOTOS = json.loads((ASSETS / "photos" / "manifest.json").read_text(encoding="utf-8"))
@@ -482,6 +483,14 @@ def build_home() -> None:
     <div class="etabs">{etab_cols}</div>
   </div>
 </section>
+<section class="sec sec-tight">
+  <div class="wrap">
+    <h2>Le site du LPTIC-B et du LPK</h2>
+    <p class="sec-lead">À Kua, secteur 24, dans la zone artisanale de Bobo-Dioulasso.</p>
+    <a class="pano" href="{link(page, 'visite/')}">{photo(page, 'site-vue-ensemble', "La cour du lycée, entre le bâtiment en U et le second bâtiment à étages", '(min-width: 1100px) 1100px, 100vw')}</a>
+    <p class="more"><a href="{link(page, 'visite/')}">Visiter le lycée en images</a></p>
+  </div>
+</section>
 <section class="sec sec-tint">
   <div class="wrap">
     <h2>Formations</h2>
@@ -527,7 +536,8 @@ def build_etablissements() -> None:
     trail = [("Accueil", ""), ("Établissements", page)]
     body = f"""<div class="wrap page-head">{crumbs(page, trail)}<h1>Nos établissements</h1>
 <p class="lead">Trois établissements d'un même promoteur à Bobo-Dioulasso, réunis par une même devise : excellence, discipline, succès.</p></div>
-<section class="sec sec-tight"><div class="wrap"><div class="etabs">{cols}</div></div></section>
+<section class="sec sec-tight"><div class="wrap"><div class="etabs">{cols}</div>
+<p class="more"><a href="{link(page, 'visite/')}">Visiter le site du LPTIC-B et du LPK en images</a></p></div></section>
 {cta_band(page)}"""
     write(page, page_html(page, "Nos établissements", "LPTIC-B, Lycée Privé Kenntnis (LPK) et CAFOT : trois établissements d'un même promoteur à Bobo-Dioulasso.",
                           body, [breadcrumb(trail)], active=page))
@@ -539,6 +549,8 @@ def build_etablissement(et: dict) -> None:
     page = f"etablissements/{et['slug']}/"
     trail = [("Accueil", ""), ("Établissements", "etablissements/"), (et["short"], page)]
     paras = "".join(f"<p>{e(p)}</p>" for p in et["body"])
+    if not et.get("autre_site"):
+        paras += f'<p class="more"><a href="{link(page, "visite/")}">Visiter le site en images</a></p>'
     groups = [g["id"] for g in FORM["groups"] if g["etablissement"] == et["slug"]]
     forms = ""
     if groups:
@@ -739,10 +751,41 @@ def build_vie_scolaire() -> None:
 {photo(page, g['photo'], g['caption'], '(min-width: 900px) 33vw, (min-width: 560px) 50vw, 100vw')}</a><figcaption>{e(g['caption'])}</figcaption></figure>"""
                    for g in GALERIE)
     body = f"""<div class="wrap page-head">{crumbs(page, trail)}<h1>La vie scolaire en images</h1>
-<p class="lead">Travaux pratiques, chantiers, visites d'entreprises et cérémonies.</p>{tabs(page, page)}</div>
+<p class="lead">Travaux pratiques, chantiers, visites d'entreprises et cérémonies. Pour découvrir les lieux : <a href="{link(page, 'visite/')}">la visite du lycée en images</a>.</p>{tabs(page, page)}</div>
 <section class="sec sec-tight"><div class="wrap"><div class="gallery">{figs}</div></div></section>"""
     write(page, page_html(page, "La vie scolaire en images", "Photos de la vie scolaire du LPTIC-B, du LPK et du CAFOT à Bobo-Dioulasso : ateliers, chantiers, visites et cérémonies.",
                           body, [breadcrumb(trail)], active="actualites/"))
+
+
+def build_visite() -> None:
+    """Le site en photos : des rangées à hauteur égale (chaque photo prend une largeur proportionnelle à son format),
+    pour ne recadrer aucune image."""
+    page = "visite/"
+    trail = [("Accueil", ""), ("Établissements", "etablissements/"), (VISITE["titre"], page)]
+    rows = ""
+    media = []
+    for rang in VISITE["rangs"]:
+        figs = ""
+        for it in rang:
+            s, cap = it["photo"], it["legende"]
+            r = PHOTOS[s]["ratio"]
+            share = 100 * r / sum(PHOTOS[x["photo"]]["ratio"] for x in rang)
+            figs += (f'<figure style="flex: {r:.4f} 1 0">'
+                     f'<a href="{link(page, "assets/photos/" + s + "-" + str(PHOTOS[s]["widths"][-1]) + ".webp")}">'
+                     f'{photo(page, s, cap, f"(min-width: 760px) {share:.0f}vw, 100vw")}</a>'
+                     f'<figcaption>{e(cap)}</figcaption></figure>')
+            media.append({"@type": "ImageObject", "caption": cap,
+                          "contentUrl": f'{SITE["url"]}/assets/photos/{s}-{PHOTOS[s]["widths"][-1]}.webp'})
+        rows += f'<div class="tour-row">{figs}</div>'
+    body = f"""<div class="wrap page-head">{crumbs(page, trail)}<h1>{e(VISITE['titre'])}</h1>
+<p class="lead">{e(VISITE['intro'])}</p></div>
+<section class="sec sec-tight"><div class="wrap tour">{rows}<p class="note">{e(VISITE['credit'])} Le CAFOT est sur un autre site.</p></div></section>
+{cta_band(page, "Envie de visiter sur place ?")}"""
+    schema = [breadcrumb(trail), {"@type": "ImageGallery", "name": VISITE["titre"], "description": VISITE["intro"],
+                                  "url": f'{SITE["url"]}/{page}', "associatedMedia": media}]
+    write(page, page_html(page, "Visite du LPTIC-B et du LPK en images",
+                          "Photos du site du LPTIC-B et du LPK à Kua, secteur 24, Bobo-Dioulasso : la cour, le bâtiment en U, les coursives et le mât des couleurs.",
+                          body, schema, og_image="assets/og/site-mat-drapeau.jpg", active="etablissements/"))
 
 
 def build_contact() -> None:
@@ -757,7 +800,7 @@ def build_contact() -> None:
 <section class="sec sec-tight"><div class="wrap">
 <div class="contacts">{boxes}</div>
 <div class="address"><h2 class="h-small">Adresse du LPTIC-B et du LPK</h2><p>{e(a['street'])}, {e(a.get('landmark', ''))}<br>{e(a['locality'])}, Burkina Faso<br>Courrier : {e(a['po_box'])}</p>
-<p>WhatsApp : {wa_numbers()}<br>E-mail : <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></p></div>
+<p>WhatsApp : {wa_numbers()}<br>E-mail : <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></p><p><a href="{link(page, 'visite/')}">Voir le site en images</a></p></div>
 </div></section>"""
     write(page, page_html(page, "Contact", "Téléphones, WhatsApp, e-mail et adresses du LPTIC-B et du LPK (Kua, secteur 24) et du CAFOT, à Bobo-Dioulasso.",
                           body, [breadcrumb(trail)] + [org_schema(et) for et in ETABS], active=page))
@@ -842,6 +885,7 @@ def main() -> None:
     build_admission()
     build_actualites()
     build_vie_scolaire()
+    build_visite()
     build_contact()
     build_partenaires()
     build_mentions()

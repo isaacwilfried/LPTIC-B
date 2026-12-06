@@ -1,0 +1,16 @@
+{
+  "titre": "Visite du lycée en images",
+  "intro": "Le LPTIC-B et le LPK partagent le même site, à Kua, secteur 24, dans la zone artisanale de Bobo-Dioulasso. Faites le tour de la cour et des bâtiments avant de venir nous voir.",
+  "credit": "Photos prises sur place en novembre 2026.",
+  "rangs": [
+    [{"photo": "site-vue-ensemble", "legende": "Vue d'ensemble de la cour : le bâtiment en U à gauche, des bâtiments de plain-pied au fond, le second bâtiment à étages à droite."}],
+    [{"photo": "site-batiment-u", "legende": "Le bâtiment en U : deux ailes de trois niveaux, reliées par la cage d'escalier."}],
+    [{"photo": "site-cour-interieure", "legende": "La cour intérieure du bâtiment en U."},
+     {"photo": "site-coursive", "legende": "Une coursive, ouverte sur la cour."}],
+    [{"photo": "site-mat-drapeau", "legende": "Le mât et le drapeau du Burkina Faso peint au sol : c'est ici qu'a lieu la montée des couleurs."},
+     {"photo": "site-vue-etage", "legende": "Depuis l'étage, les bâtiments de plain-pied et, au loin, Bobo-Dioulasso."}],
+    [{"photo": "site-batiment-u-exterieur", "legende": "Le bâtiment en U, côté extérieur."},
+     {"photo": "site-plain-pied", "legende": "Un bâtiment de plain-pied et son auvent."},
+     {"photo": "site-second-batiment", "legende": "Le second bâtiment à étages."}]
+  ]
+}
