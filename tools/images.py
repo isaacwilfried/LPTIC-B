@@ -25,7 +25,7 @@ QUALITY = 72
 STAMP = (0, 0, 1, 0.89)
 PHOTOS = {
     # Le site (photos de décembre 2026, envoyées par WhatsApp : 1080 px au plus)
-    "site-vue-ensemble": ("Lieu - vue d'ensemble de la cour.jpeg", (0, 0, 0.965, 1)),  # bord droit : deux personnes
+    "site-vue-ensemble": ("Lieu - vue d'ensemble de la cour (retouche).jpeg", (0, 0, 0.965, 1)),  # cendres, tas de terre et pneu effacés ; bord droit : deux personnes
     "site-batiment-u": ("Lieu - batiment en U.jpeg", None),
     "site-cour-interieure": ("Lieu - cour interieure.jpeg", None),
     "site-mat-drapeau": ("Lieu - mat et drapeau.jpeg", (0, 0, 1, 0.94)),  # sans le bord du tas de terre
