@@ -487,7 +487,7 @@ def build_home() -> None:
   <div class="wrap">
     <h2>Le site du LPTIC-B et du LPK</h2>
     <p class="sec-lead">À Kua, secteur 24, dans la zone artisanale de Bobo-Dioulasso.</p>
-    <a class="pano" href="{link(page, 'visite/')}">{photo(page, 'site-vue-ensemble', "La cour du lycée, entre le bâtiment en U et le second bâtiment à étages", '(min-width: 1100px) 1100px, 100vw')}</a>
+    <a class="pano" href="{link(page, 'visite/')}">{photo(page, 'site-vue-ensemble', "La cour du lycée, entre le bâtiment de l'enseignement général et celui de l'enseignement technique", '(min-width: 1100px) 1100px, 100vw')}</a>
     <p class="more"><a href="{link(page, 'visite/')}">Visiter le lycée en images</a></p>
   </div>
 </section>
@@ -784,7 +784,7 @@ def build_visite() -> None:
     schema = [breadcrumb(trail), {"@type": "ImageGallery", "name": VISITE["titre"], "description": VISITE["intro"],
                                   "url": f'{SITE["url"]}/{page}', "associatedMedia": media}]
     write(page, page_html(page, "Visite du LPTIC-B et du LPK en images",
-                          "Photos du site du LPTIC-B et du LPK à Kua, secteur 24, Bobo-Dioulasso : la cour, le bâtiment en U, les coursives et le mât des couleurs.",
+                          "Photos du LPTIC-B et du LPK à Bobo-Dioulasso : bâtiments de l'enseignement général et technique, salles de TP, salle informatique, cour et mât des couleurs.",
                           body, schema, og_image="assets/og/site-mat-drapeau.jpg", active="etablissements/"))
 
 

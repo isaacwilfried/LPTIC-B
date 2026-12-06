@@ -1,13 +1,13 @@
 ---
 title: Visitez le lycée en images
 date: 2026-12-06
-summary: La cour, le bâtiment en U, les coursives, le mât des couleurs : découvrez en photos le site que partagent le LPTIC-B et le LPK à Kua, secteur 24.
+summary: Les bâtiments de l'enseignement général et technique, les salles de TP, la cour et le mât des couleurs : découvrez en photos le site du LPTIC-B et du LPK.
 categorie: etablissement
 photos: site-mat-drapeau, site-batiment-u, site-cour-interieure, site-vue-etage
 ---
 Vous ne pouvez pas passer nous voir tout de suite ? Le site du LPTIC-B et du LPK se visite désormais en photos.
 
-On y découvre la grande cour et son mât, où a lieu la montée des couleurs, le bâtiment en U et ses coursives, et la vue sur Bobo-Dioulasso depuis l'étage.
+On y découvre le bâtiment des classes d'enseignement général et ses coursives, le bâtiment de l'enseignement technique, qui abrite aussi la salle informatique, les salles de TP d'électronique et d'électrotechnique, et la grande cour avec son mât, où a lieu la montée des couleurs.
 
 [Faire la visite en images](/visite/)
 

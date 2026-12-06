@@ -32,7 +32,7 @@ Document complet (décisions, cahier des charges, état de l'art) : « Projet LP
 ## En attente du promoteur
 
 - Lien Google Maps précis du lycée (le repère actuel est décalé de quelques mètres) et adresse du CAFOT, qui est sur un autre site.
-- Valider ou corriger le brouillon de plan `docs/plan/plan-campus-brouillon.png` et nommer chaque bâtiment des photos de /visite/ (classes, ateliers, administration) pour préciser les légendes.
+- Valider ou corriger le brouillon de plan `docs/plan/plan-campus-brouillon.png` (rôle des bâtiments reçu le 06/12, à reporter sur le plan).
 - Filières du CAFOT en plus de la mécanique automobile (liste, durée, conditions d'entrée).
 - CAS et électromécanique : ouvertes en 2026-2027 ? (absentes de l'affiche). Agroalimentaire et F4 masquées en attendant.
 - CAP : dans quelles filières est-il préparé ? Seconde TI toujours ouverte (l'affiche ne cite que les terminales F2 et F3) ?
@@ -50,3 +50,4 @@ Document complet (décisions, cahier des charges, état de l'art) : « Projet LP
 | 20/11/2026 | Affiches et spot vidéo 2026-2027 : article « Les inscriptions 2026-2027 sont ouvertes » à la une, pièces à fournir sur la page Admission, adresse précise, téléphone 70 01 02 42, second WhatsApp 70 39 46 16, post-primaire du LPK, mécanique automobile au CAFOT, agroalimentaire et F4 masquées. Brouillon de plan du site. |
 | 20/11/2026 | Le CAFOT est sur un autre site que les lycées : son adresse n'est plus confondue avec celle du LPTIC-B et du LPK (pied de page, contact, données Google). Domaine lpticb.com renseigné sur GitHub ; reste la zone DNS chez GoDaddy. |
 | 06/12/2026 | 123 photos du site reçues (WhatsApp, 1080 px) : 9 retenues, sans personne reconnaissable ni coin négligé. Page « Visite du lycée en images » (/visite/), bandeau panorama sur l'accueil, liens depuis les pages établissements, contact et vie scolaire, actualité du 6/12. Légendes descriptives en attendant que le promoteur nomme chaque bâtiment. |
+| 06/12/2026 | Rôle des bâtiments donné par le promoteur : bâtiment en U = classes d'enseignement général ; bâtiment au mât = enseignement technique et salle informatique ; bâtiments bas vus de l'étage = salles de TP d'électronique et d'électrotechnique ; administration à gauche du mât. Légendes, actualité et page LPTIC-B mises à jour. Tas de cendres retirés des photos (recadrage, retouche de la photo du bâtiment de plain-pied). |

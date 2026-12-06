@@ -28,11 +28,11 @@ PHOTOS = {
     "site-vue-ensemble": ("Lieu - vue d'ensemble de la cour.jpeg", (0, 0, 0.965, 1)),  # bord droit : deux personnes
     "site-batiment-u": ("Lieu - batiment en U.jpeg", None),
     "site-cour-interieure": ("Lieu - cour interieure.jpeg", None),
-    "site-mat-drapeau": ("Lieu - mat et drapeau.jpeg", None),
+    "site-mat-drapeau": ("Lieu - mat et drapeau.jpeg", (0, 0, 1, 0.94)),  # sans le bord du tas de terre
     "site-coursive": ("Lieu - coursive.jpeg", None),
-    "site-batiment-u-exterieur": ("Lieu - batiment en U exterieur.jpeg", (0, 0, 1, 0.84)),
-    "site-plain-pied": ("Lieu - batiment de plain-pied.jpeg", None),
-    "site-vue-etage": ("Lieu - vue depuis l'etage.jpeg", (0.17, 0, 1, 1)),
+    "site-batiment-u-exterieur": ("Lieu - batiment en U exterieur.jpeg", (0, 0, 1, 0.80)),  # sans le tas de cendres
+    "site-plain-pied": ("Lieu - batiment de plain-pied (retouche).jpeg", None),  # cendres et déchets effacés
+    "site-vue-etage": ("Lieu - vue depuis l'etage.jpeg", (0.17, 0, 1, 0.86)),  # sans le pilier ni les cendres
     "site-second-batiment": ("Lieu - second batiment.jpeg", None),
     # Affiches officielles : jamais recadrées (texte jusqu'aux bords)
     "affiche-lptic-b-2026": ("Affiche inscriptions LPTIC-B 2026-2027.jpg", None),
